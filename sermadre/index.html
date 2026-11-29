@@ -3,112 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ser madre · Lo que de verdad necesitas</title>
-<meta name="description" content="La lista práctica de Ser madre para el embarazo y las primeras semanas del bebé: lo esencial, sin gastar en lo que no hace falta.">
-<meta property="og:title" content="Ser madre · Lo que de verdad necesitas para tu bebé">
-<meta property="og:description" content="Embarazo, llegada a casa, lactancia y sueño seguro: la lista práctica, etapa por etapa.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<title>Ser madre · ¿En qué semana de embarazo estás?</title>
+<meta name="description" content="Pon tu fecha y descubre en qué semana de embarazo estás, cuánto mide tu bebé, qué le está pasando esta semana y qué conviene preparar. De la semana 1 a la 42.">
+<meta property="og:title" content="¿En qué semana estás? Descubre cómo es tu bebé hoy">
+<meta property="og:description" content="Pon tu fecha y mira tu semana de embarazo: tamaño del bebé, qué está pasando y qué preparar.">
+<meta property="og:url" content="https://pangea24.github.io/sermadre/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23e8848f'/><text x='50' y='68' font-size='52' text-anchor='middle'>🤍</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#fdf8f4;--tarjeta:#fff;--texto:#3b302b;--suave:#7a6a62;--acento:#d98b7e;--acento2:#8fb7a8;--linea:#efe3da}
-@media (prefers-color-scheme:dark){:root{--fondo:#1f1a18;--tarjeta:#2a2321;--texto:#f3ebe6;--suave:#bfaea5;--linea:#3a312d}}
+:root{--fondo:#fdf7f3;--tarjeta:#fff;--texto:#3b2f2b;--suave:#7c6b63;--rosa:#e2737f;--rosa2:#f6c9cc;--verde:#7fb3a3;--linea:#f0e2d9;--sombra:0 10px 30px rgba(120,70,60,.10)}
+@media (prefers-color-scheme:dark){:root{--fondo:#1d1817;--tarjeta:#29211f;--texto:#f5ece7;--suave:#c2b0a7;--linea:#3b302c;--rosa2:#5a2f34;--sombra:none}}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.55 Nunito,system-ui,sans-serif}
-.envoltura{max-width:760px;margin:0 auto;padding:28px 16px 60px}
-header{text-align:center;padding:12px 0 8px}
-.marca{display:inline-block;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--acento)}
-h1{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:10px 0}
-.intro{color:var(--suave);max-width:560px;margin:0 auto}
-.aviso{font-size:14px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:10px 14px;margin:20px 0;color:var(--suave)}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
-nav a{font-size:14px;text-decoration:none;color:var(--texto);border:1px solid var(--linea);border-radius:99px;padding:6px 12px;background:var(--tarjeta)}
-section{margin-top:34px}
-h2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:0 0 4px}
+a{color:inherit}
+.envoltura{max-width:760px;margin:0 auto;padding:0 16px 70px}
+.portada{text-align:center;padding:40px 0 18px;background:radial-gradient(ellipse at top,var(--rosa2),transparent 70%)}
+.marca{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--rosa)}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,7vw,46px);line-height:1.1;margin:10px 0 10px}
+.intro{color:var(--suave);max-width:520px;margin:0 auto}
+.calc{background:var(--tarjeta);border-radius:22px;box-shadow:var(--sombra);border:1px solid var(--linea);padding:20px;margin-top:22px}
+.pestanas{display:flex;gap:6px;background:var(--fondo);border-radius:12px;padding:4px;margin-bottom:14px}
+.pestanas button{flex:1;border:0;background:transparent;font:600 15px Nunito,sans-serif;color:var(--suave);padding:9px 6px;border-radius:9px;cursor:pointer}
+.pestanas button.activa{background:var(--tarjeta);color:var(--texto);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=date]{width:100%;font:17px Nunito,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--linea);background:var(--fondo);color:var(--texto)}
+.principal{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;font:800 17px Nunito,sans-serif;color:#fff;background:var(--rosa);cursor:pointer}
+.ayuda{font-size:13.5px;color:var(--suave);margin:8px 0 0}
+#resultado{display:none;margin-top:22px}
+.semana{background:linear-gradient(140deg,var(--rosa2),color-mix(in srgb,var(--verde) 25%,var(--tarjeta)));border-radius:22px;padding:22px;text-align:center}
+.semana .num{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,12vw,72px);line-height:1;margin:4px 0}
+.semana .det{color:var(--suave);font-weight:600}
+.barra{height:10px;background:color-mix(in srgb,var(--tarjeta) 70%,transparent);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.barra i{display:block;height:100%;background:var(--rosa);border-radius:99px}
+.cuenta{font-size:14.5px;color:var(--suave)}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.dato{background:var(--tarjeta);border-radius:16px;padding:12px 8px;text-align:center;border:1px solid var(--linea)}
+.dato .g{font-size:30px}
+.dato b{display:block;font-size:16px}
+.dato span{font-size:13px;color:var(--suave)}
+.bloque{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:16px 18px;margin-top:12px}
+.bloque h3{margin:0 0 4px;font-size:16px;color:var(--rosa)}
+.bloque p{margin:0}
+.video{display:flex;align-items:center;gap:12px;text-decoration:none;background:#1f1a19;color:#fff;border-radius:18px;padding:14px 16px;margin-top:12px}
+.video .play{flex:0 0 44px;height:44px;border-radius:50%;background:#ff3d3d;display:grid;place-items:center;font-size:18px}
+.video small{display:block;opacity:.75}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.nav button{flex:1;border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);border-radius:12px;padding:10px;font:600 15px Nunito,sans-serif;cursor:pointer}
+h2{font-family:Fraunces,Georgia,serif;font-size:26px;margin:40px 0 6px}
 .sub{color:var(--suave);margin:0 0 14px;font-size:15px}
-.lista{display:grid;gap:12px}
-.item{display:flex;gap:14px;align-items:center;background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:14px}
-.icono{flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--acento) 16%,transparent)}
-.item h3{margin:0;font-size:17px}
-.item p{margin:2px 0 0;font-size:14.5px;color:var(--suave)}
-.item .texto{flex:1;min-width:0}
-.boton{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:var(--acento);border-radius:10px;padding:9px 12px;white-space:nowrap}
-.destacado{background:linear-gradient(135deg,color-mix(in srgb,var(--acento) 22%,var(--tarjeta)),color-mix(in srgb,var(--acento2) 22%,var(--tarjeta)));border:none}
-.nota{font-size:14px;color:var(--suave);margin-top:10px}
-footer{margin-top:44px;font-size:13.5px;color:var(--suave);text-align:center;border-top:1px solid var(--linea);padding-top:18px}
-footer a{color:var(--suave)}
-@media (max-width:520px){.item{flex-wrap:wrap}.boton{width:100%;text-align:center}}
+.lista{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:12px 14px}
+.item .ic{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--rosa) 15%,transparent)}
+.item .tx{flex:1;min-width:0}
+.item h4{margin:0;font-size:16px}
+.item p{margin:2px 0 0;font-size:14px;color:var(--suave)}
+.boton{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:14px;color:#fff;background:var(--rosa);border-radius:10px;padding:9px 12px;white-space:nowrap}
+.regalo{background:linear-gradient(135deg,var(--rosa2),color-mix(in srgb,var(--verde) 30%,var(--tarjeta)));border:none}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.rejilla button{border:1px solid var(--linea);background:var(--tarjeta);color:var(--texto);border-radius:10px;padding:8px 0;font:700 14px Nunito,sans-serif;cursor:pointer}
+.rejilla button.t1{border-bottom:3px solid #f2b5bb}.rejilla button.t2{border-bottom:3px solid #b9d8cd}.rejilla button.t3{border-bottom:3px solid #e8c79a}
+.redes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.redes a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:800;border-radius:12px;padding:12px;border:1px solid var(--linea);background:var(--tarjeta)}
+.aviso{font-size:13.5px;color:var(--suave);background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:10px 14px;margin-top:18px}
+footer{margin-top:40px;font-size:13px;color:var(--suave);text-align:center;border-top:1px solid var(--linea);padding-top:18px}
+@media (max-width:520px){.item{flex-wrap:wrap}.boton{width:100%;text-align:center}.datos .dato .g{font-size:26px}}
 </style>
 </head>
 <body>
-<div class="envoltura">
-<header>
-  <span class="marca">Ser madre</span>
-  <h1>Lo que de verdad necesitas para tu bebé</h1>
-  <p class="intro">Nuestra lista práctica, etapa por etapa: del embarazo a las primeras semanas en casa. Lo esencial, sin gastar en lo que no hace falta.</p>
-</header>
-
-<p class="aviso">Como afiliado de Amazon gano con las compras que cumplen los requisitos. A ti no te cuesta nada más. Los precios cambian: míralos siempre en Amazon. Esto es información general, no consejo médico; ante cualquier duda, consulta a tu médico o matrona.</p>
-
-<nav>
-  <a href="#lista">Lista de bebé</a><a href="#embarazo">Embarazo</a><a href="#llegada">Llegada a casa</a><a href="#sueno">Sueño seguro</a><a href="#lactancia">Lactancia</a>
-</nav>
-
-<section id="lista">
-  <div class="lista">
-    <div class="item destacado">
-      <div class="icono">🎁</div>
-      <div class="texto"><h3>Haz tu lista de bebé</h3><p>Gratis. La compartes con la familia para el baby shower y así no te regalan cinco cosas repetidas.</p></div>
-      <a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/baby-reg/homepage?tag=esdracuevas-20">Crear mi lista</a>
-    </div>
-  </div>
-</section>
-
-<section id="embarazo">
-  <h2>Durante el embarazo</h2>
-  <p class="sub">Para dormir mejor y aliviar la espalda, sobre todo en el tercer trimestre.</p>
-  <div class="lista">
-    <div class="item"><div class="icono">🌙</div><div class="texto"><h3>Almohada de embarazo de cuerpo entero</h3><p>Ayuda a dormir de lado, la postura que recomiendan en la segunda mitad del embarazo.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=pregnancy+pillow+full+body&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">🤰</div><div class="texto"><h3>Banda de apoyo para la barriga</h3><p>Sujeta la barriga al caminar o estar mucho rato de pie.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=maternity+belly+support+band&tag=esdracuevas-20">Ver opciones</a></div>
-  </div>
-</section>
-
-<section id="llegada">
-  <h2>Para la llegada a casa</h2>
-  <p class="sub">Lo que conviene tener listo antes de la semana 36.</p>
-  <div class="lista">
-    <div class="item"><div class="icono">🚗</div><div class="texto"><h3>Sistema de viaje (carrito + silla de coche)</h3><p>En EE. UU. el hospital suele pedir la silla de coche instalada para daros el alta.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=travel+system+stroller+car+seat&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">🛡️</div><div class="texto"><h3>Silla de coche convertible</h3><p>Va mirando hacia atrás de recién nacido y crece con el niño durante años.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=convertible+car+seat&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">👶</div><div class="texto"><h3>Mochila portabebés ergonómica</h3><p>Con las manos libres y el bebé pegado a ti. Busca que lleve las piernas en «M».</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=ergonomic+baby+carrier&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">📹</div><div class="texto"><h3>Monitor de bebé con vídeo</h3><p>Para descansar en otra habitación y verle de un vistazo.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=video+baby+monitor&tag=esdracuevas-20">Ver opciones</a></div>
-  </div>
-</section>
-
-<section id="sueno">
-  <h2>Sueño seguro</h2>
-  <p class="sub">La Academia Americana de Pediatría recomienda: boca arriba, en su propia superficie firme y plana, en tu habitación y sin almohadas, mantas sueltas ni protectores.</p>
-  <div class="lista">
-    <div class="item"><div class="icono">🛏️</div><div class="texto"><h3>Moisés o cuna junto a la cama</h3><p>Cerca de ti, pero en su propia superficie: la forma recomendada de los primeros meses.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=bassinet+bedside+sleeper&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">🧸</div><div class="texto"><h3>Cuna convertible</h3><p>Se transforma en camita y dura muchos años.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=convertible+crib&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">🌛</div><div class="texto"><h3>Saco de dormir para bebé</h3><p>Abriga sin mantas sueltas en la cuna.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=baby+sleep+sack+wearable+blanket&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">🎐</div><div class="texto"><h3>Mecedora o hamaca</h3><p>Para calmarle despierto y con tu vigilancia. No sirve para dormir: si se duerme, pásalo a su cuna.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=baby+swing+rocker&tag=esdracuevas-20">Ver opciones</a></div>
-  </div>
-</section>
-
-<section id="lactancia">
-  <h2>Lactancia</h2>
-  <p class="sub">Si das el pecho o vas a volver al trabajo.</p>
-  <div class="lista">
-    <div class="item"><div class="icono">🍼</div><div class="texto"><h3>Extractor de leche eléctrico</h3><p>En EE. UU., muchos seguros médicos lo cubren: pregunta antes de comprarlo.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=electric+breast+pump&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">👜</div><div class="texto"><h3>Extractor manos libres</h3><p>Va dentro del sujetador: útil en el trabajo o con más hijos en casa.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=wearable+breast+pump+hands+free&tag=esdracuevas-20">Ver opciones</a></div>
-    <div class="item"><div class="icono">🤱</div><div class="texto"><h3>Almohada de lactancia</h3><p>Sube al bebé a la altura del pecho y descansa tu espalda.</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="https://www.amazon.com/s?k=nursing+pillow&tag=esdracuevas-20">Ver opciones</a></div>
-  </div>
-  <p class="nota">¿Dudas con la lactancia? Una consultora de lactancia o tu pediatra son la mejor ayuda.</p>
-</section>
-
-<footer>
-  <p>Ser madre: embarazo semana a semana, posparto y primer mes del bebé.<br>
-  <a href="https://www.youtube.com/@SerMadre24" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@sermadre24" target="_blank" rel="noopener">TikTok</a></p>
-  <p>Como afiliado de Amazon gano con las compras que cumplen los requisitos. Amazon y su logotipo son marcas de Amazon.com, Inc. o de sus filiales.</p>
-</footer>
+<div class="portada">
+ <div class="envoltura" style="padding-bottom:0">
+  <div class="marca">Ser madre</div>
+  <h1>¿En qué semana de embarazo estás?</h1>
+  <p class="intro">Pon tu fecha y mira cómo es tu bebé hoy: cuánto mide, qué le está pasando y qué conviene ir preparando.</p>
+ </div>
 </div>
+
+<div class="envoltura">
+ <div class="calc">
+  <div class="pestanas" role="tablist">
+   <button class="activa" data-modo="fur" role="tab">Mi última regla</button>
+   <button data-modo="fpp" role="tab">Mi fecha de parto</button>
+  </div>
+  <label id="etq" for="fecha">Primer día de tu última regla</label>
+  <input type="date" id="fecha">
+  <button class="principal" id="calcular">Ver mi semana ✨</button>
+  <p class="ayuda">Tu fecha se queda solo en tu móvil: no la guardamos ni la vemos.</p>
+ </div>
+
+ <section id="resultado" aria-live="polite">
+  <div class="semana">
+   <div class="det" id="r-dias"></div>
+   <div class="num" id="r-num"></div>
+   <div class="det" id="r-tri"></div>
+   <div class="barra"><i id="r-barra"></i></div>
+   <div class="cuenta" id="r-cuenta"></div>
+  </div>
+  <div class="datos">
+   <div class="dato"><div class="g" id="r-emoji"></div><b id="r-fruta"></b><span>su tamaño</span></div>
+   <div class="dato"><div class="g">📏</div><b id="r-mide"></b><span>de largo</span></div>
+   <div class="dato"><div class="g">⚖️</div><b id="r-pesa"></b><span>de peso</span></div>
+  </div>
+  <div class="bloque"><h3>Tu bebé esta semana</h3><p id="r-bebe"></p></div>
+  <div class="bloque"><h3>Y tú</h3><p id="r-mama"></p></div>
+  <a class="video" id="r-video" target="_blank" rel="noopener">
+   <span class="play">▶</span><span><b id="r-vtit"></b><small>Míralo explicado en nuestro vídeo</small></span>
+  </a>
+  <div class="nav"><button id="ant">← Semana anterior</button><button id="sig">Semana siguiente →</button></div>
+ </section>
+
+ <h2 id="preparar">Qué preparar ahora</h2>
+ <p class="sub" id="prep-sub">Lo esencial de cada etapa, sin gastar en lo que no hace falta.</p>
+ <div class="lista" id="productos"></div>
+
+ <h2>Todas las semanas</h2>
+ <p class="sub">Toca cualquier semana para verla. Rosa: 1.er trimestre · Verde: 2.º · Dorado: 3.º</p>
+ <div class="rejilla" id="rejilla"></div>
+
+ <h2>Cada semana, en vídeo</h2>
+ <p class="sub">De lunes a viernes, una semana nueva del embarazo; el fin de semana, el resumen.</p>
+ <div class="redes">
+  <a href="https://www.youtube.com/@SerMadre24?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a>
+  <a href="https://www.tiktok.com/@sermadre24" target="_blank" rel="noopener">♪ TikTok</a>
+ </div>
+
+ <p class="aviso">Información general y divulgativa, basada en fuentes como NHS, ACOG, Mayo Clinic y OMS. Las medidas son aproximadas y cada bebé crece a su ritmo. No sustituye a tu médico, ginecóloga o matrona: ante cualquier duda, sangrado, dolor fuerte o si dejas de notar al bebé, consulta enseguida.<br><br>Como afiliado de Amazon gano con las compras que cumplen los requisitos; a ti no te cuesta nada más. Los precios cambian: míralos siempre en Amazon.</p>
+
+ <footer>Ser madre · embarazo semana a semana, posparto y primer mes del bebé<br>Amazon y su logotipo son marcas de Amazon.com, Inc. o de sus filiales.</footer>
+</div>
+
+<script>
+// [semana, emoji, tamaño, largo, peso, bebé, mamá]
+const S={
+1:["🌸","Aún no hay bebé","—","—","La semana 1 se cuenta desde el primer día de tu última regla: tu cuerpo prepara un nuevo óvulo.","Si buscas embarazo, es buen momento para empezar con ácido fólico (pregunta a tu médico la dosis)."],
+2:["🥚","Un óvulo","0,1 mm","—","Hacia el final de esta semana suele llegar la ovulación: el óvulo sale y espera unas 24 horas.","Son tus días fértiles: el flujo se vuelve más claro y elástico, como clara de huevo."],
+3:["✨","Una sola célula","0,1 mm","—","El óvulo y el espermatozoide se unen: en esa primera célula ya está escrito el ADN de tu bebé.","Aún no notas nada. Algunas mujeres tienen un pequeño manchado de implantación."],
+4:["🌱","Semilla de amapola","1 mm","—","El embrión se implanta en el útero y empieza a formarse la placenta.","Puede faltar la regla: un test de embarazo ya suele dar positivo."],
+5:["🫘","Semilla de sésamo","2 mm","—","Se forma el tubo neural, que será el cerebro y la médula, y un corazón muy primitivo.","Cansancio, pechos sensibles y ganas de orinar más a menudo."],
+6:["🫛","Una lenteja","4–6 mm","—","Su corazón empieza a latir y ya puede verse en una ecografía.","Llegan las náuseas en muchas mujeres: comer poco y a menudo ayuda."],
+7:["🫐","Un arándano","1 cm","—","Aparecen los esbozos de brazos y piernas, como pequeñas paletas.","Olfato más fino, más saliva y cambios de humor: es normal."],
+8:["🍓","Una frambuesa","1,6 cm","1 g","Se forman los dedos y empieza a moverse, aunque aún no lo notes.","Buen momento para tu primera cita prenatal si aún no la tienes."],
+9:["🍒","Una cereza","2,3 cm","2 g","Deja de ser embrión y pasa a ser feto: ya tiene todos los órganos esbozados.","Las náuseas pueden estar en su punto más fuerte. Si no retienes nada, consulta."],
+10:["🍓","Una fresa","3 cm","4 g","Sus órganos ya funcionan y le salen las uñas.","Puede que la ropa empiece a apretar en la cintura."],
+11:["🫒","Un higo","4 cm","7 g","Ya puede abrir y cerrar las manos y tiene hipo.","Suele llegar la ecografía del primer trimestre (entre la semana 11 y la 14)."],
+12:["🍋","Una lima","5,4 cm","14 g","Sus reflejos se activan: si le tocan la barriga, se mueve.","Termina lo más duro del primer trimestre para muchas: las náuseas empiezan a bajar."],
+13:["🍋","Un limón","7 cm","23 g","Tiene huellas dactilares únicas.","Última semana del primer trimestre: para muchas vuelve la energía."],
+14:["🍑","Un melocotón","8,7 cm","43 g","Empieza a hacer muecas y a chuparse el dedo.","Comienza el segundo trimestre, el más llevadero para casi todas."],
+15:["🍎","Una manzana","10 cm","70 g","Percibe la luz a través de los párpados cerrados.","Algunas notan congestión nasal o sangrado de encías."],
+16:["🥑","Un aguacate","11,6 cm","100 g","Sus músculos se fortalecen y se mueve mucho.","Si es tu segundo embarazo, puede que ya notes sus primeros movimientos."],
+17:["🍎","Una granada","13 cm","140 g","Ya oye: empieza a reconocer los latidos de tu corazón.","Dormir de lado empieza a ser más cómodo; una almohada ayuda."],
+18:["🫑","Un pimiento","14 cm","190 g","Bosteza, tiene hipo y sus oídos ya están en su sitio.","Muchas notan las primeras «mariposas»: son sus movimientos."],
+19:["🥭","Un mango","15 cm","240 g","Una capa protectora (vérnix) cubre su piel.","Puede aparecer dolor de ligamentos a los lados de la barriga."],
+20:["🍌","Un plátano","25 cm","300 g","Mitad del camino. Traga líquido amniótico y practica respirar.","Toca la ecografía morfológica (semanas 18–22): se revisa cómo crece."],
+21:["🥕","Una zanahoria","27 cm","360 g","Sus movimientos ya son patadas que se notan.","Puede llegar el ardor de estómago: comidas pequeñas y no tumbarte justo después."],
+22:["🥭","Una papaya","28 cm","430 g","Sus sentidos se afinan: nota el tacto y el sabor.","Pueden aparecer estrías; la hidratación ayuda con la comodidad."],
+23:["🍊","Una toronja","29 cm","500 g","Oye sonidos de fuera: tu voz, la música.","Hinchazón de pies al final del día: súbelos cuando puedas."],
+24:["🌽","Una mazorca","30 cm","600 g","Sus pulmones empiezan a fabricar surfactante.","Entre la 24 y la 28 suele hacerse la prueba del azúcar (diabetes gestacional)."],
+25:["🥦","Una coliflor","34 cm","660 g","Su pelo va tomando color y textura.","Calambres en las piernas por la noche: estirar ayuda."],
+26:["🥬","Una lechuga","35 cm","760 g","Abre los ojos por primera vez.","Puede costarte dormir: rutina tranquila y de lado."],
+27:["🥬","Una col","36 cm","875 g","Tiene ciclos de sueño y vigilia.","Última semana del segundo trimestre: buen momento para planear el baby shower."],
+28:["🍆","Una berenjena","37 cm","1 kg","Puede soñar (tiene fase REM) y parpadear.","Empieza el tercer trimestre: las citas suelen ser más frecuentes."],
+29:["🎃","Una calabaza pequeña","38 cm","1,15 kg","Sus huesos se endurecen: necesita calcio.","Aprende a contar sus movimientos y consulta si notas menos."],
+30:["🥬","Un repollo","40 cm","1,3 kg","Su cerebro crece muy rápido.","Cansancio de nuevo y respirar cuesta más."],
+31:["🥥","Un coco","41 cm","1,5 kg","Gira la cabeza de lado a lado.","Puedes notar contracciones de práctica (Braxton Hicks)."],
+32:["🥔","Una jícama","42 cm","1,7 kg","Ya tiene uñas en los dedos de los pies.","Buen momento para preparar la bolsa del hospital."],
+33:["🍍","Una piña","44 cm","1,9 kg","Su sistema inmunitario se fortalece con tus anticuerpos.","Busca postura cómoda para dormir con almohadas."],
+34:["🍈","Un melón","45 cm","2,1 kg","Sus pulmones están casi listos.","Deja instalada la silla del coche: en EE. UU. el hospital la pide para el alta."],
+35:["🍈","Un melón grande","46 cm","2,4 kg","Va ganando grasa y redondeándose.","Puede bajar la barriga: respiras mejor, pero orinas más."],
+36:["🥬","Una lechuga romana","47 cm","2,6 kg","Suele colocarse cabeza abajo.","Prueba del estreptococo B (semanas 36–37) si tu médico la indica."],
+37:["🥬","Unas acelgas","48 cm","2,9 kg","Practica respirar, chupar y agarrar.","Aprende las señales de parto: contracciones regulares, romper aguas."],
+38:["🎃","Una calabaza","49 cm","3,1 kg","Sus órganos están listos para fuera.","Descansa todo lo que puedas: queda muy poco."],
+39:["🍉","Una sandía pequeña","50 cm","3,3 kg","Ya es un bebé a término.","Si rompes aguas o tienes contracciones regulares, llama a tu hospital."],
+40:["🍉","Una sandía","51 cm","3,4 kg","¡Llega tu fecha! Solo 1 de cada 20 nace justo ese día.","Si pasa la fecha, tu equipo médico vigilará más a menudo."],
+41:["🍉","Una sandía","51 cm","3,6 kg","Sigue creciendo y está bien vigilado.","Se suele hablar de inducción: pregúntale a tu médico tus opciones."],
+42:["🍉","Una sandía","52 cm","3,7 kg","A esta altura casi siempre se induce el parto.","Tu equipo médico te guiará: es la recta final."]};
+const tri=n=>n<=13?1:n<=27?2:3;
+const etapa=n=>n<=13?"Primer trimestre":n<=27?"Segundo trimestre":n<=40?"Tercer trimestre":"Pasada la fecha";
+const A="https://www.amazon.com/s?tag=esdracuevas-20&k=";
+const P={
+1:[["🎁","Tu lista de bebé de Amazon","Gratis. Compártela con la familia y evita regalos repetidos.","https://www.amazon.com/baby-reg/homepage?tag=esdracuevas-20","Crear mi lista"],["🌙","Almohada de embarazo","Para dormir de lado más cómoda desde ya.",A+"pregnancy+pillow+full+body","Ver opciones"],["📔","Diario de embarazo","Para apuntar cada semana y guardar el recuerdo.",A+"pregnancy+journal+spanish","Ver opciones"]],
+2:[["🎁","Tu lista de bebé de Amazon","Empieza a llenarla para el baby shower.","https://www.amazon.com/baby-reg/homepage?tag=esdracuevas-20","Crear mi lista"],["🤰","Banda de apoyo para la barriga","Alivia la espalda al caminar.",A+"maternity+belly+support+band","Ver opciones"],["🚗","Sistema de viaje","Carrito + silla de coche: lo más grande de la lista.",A+"travel+system+stroller+car+seat","Ver opciones"],["🛏️","Moisés junto a la cama","El sueño seguro empieza aquí.",A+"bassinet+bedside+sleeper","Ver opciones"]],
+3:[["🚗","Silla de coche","Instálala antes de la semana 36.",A+"convertible+car+seat","Ver opciones"],["🍼","Extractor de leche","Pregunta antes a tu seguro: muchos lo cubren.",A+"electric+breast+pump","Ver opciones"],["🤱","Almohada de lactancia","Descansa tu espalda al dar el pecho.",A+"nursing+pillow","Ver opciones"],["📹","Monitor de bebé","Para verle de un vistazo desde otra habitación.",A+"video+baby+monitor","Ver opciones"],["👜","Bolsa para el hospital","Todo lo del parto, preparado y a mano.",A+"hospital+bag+for+labor+and+delivery","Ver opciones"]]};
+let sem=null;
+const $=id=>document.getElementById(id);
+let modo="fur";
+document.querySelectorAll(".pestanas button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pestanas button").forEach(x=>x.classList.remove("activa"));b.classList.add("activa");modo=b.dataset.modo;$("etq").textContent=modo==="fur"?"Primer día de tu última regla":"Tu fecha probable de parto";});
+function guardar(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function leer(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function calcular(){
+ const v=$("fecha").value; if(!v) return alert("Elige una fecha");
+ let fur=new Date(v+"T12:00:00"); if(modo==="fpp") fur=new Date(fur.getTime()-280*864e5);
+ const dias=Math.floor((Date.now()-fur.getTime())/864e5);
+ if(dias<0||dias>300) return alert("Revisa la fecha: no parece un embarazo en curso.");
+ guardar("sm-fur",fur.toISOString().slice(0,10));
+ const w=Math.floor(dias/7), d=dias%7;
+ $("r-dias").textContent=`Estás de ${w} semana${w===1?"":"s"} y ${d} día${d===1?"":"s"}`;
+ const faltan=280-dias;
+ $("r-cuenta").textContent=faltan>0?`Faltan unos ${faltan} días para tu fecha probable de parto (${new Date(fur.getTime()+280*864e5).toLocaleDateString("es",{day:"numeric",month:"long"})}).`:"Ya pasaste tu fecha probable: sigue las indicaciones de tu equipo médico.";
+ $("r-barra").style.width=Math.min(100,dias/280*100)+"%";
+ mostrar(Math.max(1,Math.min(42,w+1)),true);
+}
+function mostrar(n,desdeCalc){
+ sem=n; const s=S[n];
+ if(!desdeCalc){$("r-dias").textContent="Semana del embarazo";$("r-cuenta").textContent="";$("r-barra").style.width=Math.min(100,n/40*100)+"%";}
+ $("r-num").textContent="Semana "+n; $("r-tri").textContent=etapa(n);
+ $("r-emoji").textContent=s[0]; $("r-fruta").textContent=s[1]; $("r-mide").textContent=s[2]; $("r-pesa").textContent=s[3];
+ $("r-bebe").textContent=s[4]; $("r-mama").textContent=s[5];
+ $("r-vtit").textContent="Semana "+n+" de embarazo";
+ $("r-video").href="https://www.youtube.com/@SerMadre24/search?query="+encodeURIComponent("semana "+n);
+ $("resultado").style.display="block"; productos(tri(n));
+ $("ant").disabled=n<=1; $("sig").disabled=n>=42;
+ if(desdeCalc) $("resultado").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function productos(t){
+ $("prep-sub").textContent=["","Primer trimestre: empieza tranquila, sin prisas.","Segundo trimestre: el mejor momento para ir comprando lo grande.","Tercer trimestre: deja todo listo antes de la semana 36."][t];
+ $("productos").innerHTML=P[t].map(p=>`<div class="item${p[4]==="Crear mi lista"?" regalo":""}"><div class="ic">${p[0]}</div><div class="tx"><h4>${p[1]}</h4><p>${p[2]}</p></div><a class="boton" rel="sponsored noopener" target="_blank" href="${p[3]}">${p[4]}</a></div>`).join("");
+}
+$("calcular").onclick=calcular;
+$("ant").onclick=()=>mostrar(sem-1); $("sig").onclick=()=>mostrar(sem+1);
+$("rejilla").innerHTML=Array.from({length:42},(_,i)=>`<button class="t${tri(i+1)}" data-n="${i+1}">${i+1}</button>`).join("");
+$("rejilla").onclick=e=>{const n=+e.target.dataset.n; if(n){mostrar(n);$("resultado").scrollIntoView({behavior:"smooth"});}};
+productos(1);
+const g=leer("sm-fur"); if(g){modo="fur";$("fecha").value=g;calcular();window.scrollTo(0,0);}
+const q=new URLSearchParams(location.search).get("semana"); if(q&&S[+q]) mostrar(+q);
+</script>
 </body>
 </html>
