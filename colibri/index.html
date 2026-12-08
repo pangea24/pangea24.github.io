@@ -233,6 +233,19 @@
 </div>
 
 <script>
+/* Contador sin cookies (8/12/2026): solo suma 1 a un número por día y tipo en Firestore. No guarda nada de la persona. */
+(function(){
+ var J="colibri",K="AIzaSyDLykuop6KzXCyRzvllj2V8ph2sj0KwjRs",U="https://firestore.googleapis.com/v1/projects/pangea24/databases/(default)/documents:commit?key="+K;
+ function suma(t){try{var d=new Date().toISOString().slice(0,10),doc="projects/pangea24/databases/(default)/documents/juegos/"+d+"_"+J+"_"+t;
+  fetch(U,{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({writes:[{transform:{document:doc,fieldTransforms:[{fieldPath:"n",increment:{integerValue:"1"}}]}}]})}).catch(function(){})}catch(e){}}
+ window.contarJuego=suma;
+ try{if(!sessionStorage.getItem("jg-v")){sessionStorage.setItem("jg-v","1");
+  var q=new URLSearchParams(location.search),o=(q.get("o")||"").toLowerCase(),r=document.referrer||"";
+  if(["yt","tt","ig","fb","wa"].indexOf(o)<0){o=/youtube|youtu\.be/.test(r)?"yt":/tiktok/.test(r)?"tt":/instagram/.test(r)?"ig":/facebook|fb\.com/.test(r)?"fb":/whatsapp/.test(r)?"wa":r?"otro":"directo";}
+  suma("v_"+o);}}catch(e){}
+})();
+</script>
+<script>
 (() => {
   // Vídeos de Pangea24 ya publicados en YouTube. Una pregunta que toca su tema lleva su clave y enseña «Míralo aquí».
   const VIDEOS = {
@@ -796,6 +809,7 @@
   window.addEventListener("keyup", (e) => { if (escribiendo(e)) return; if (e.code === "Space" || e.code === "ArrowUp") soltar(); });
 
   const empezar = () => {
+    try { window.contarJuego && window.contarJuego("partida"); } catch {}
     superado = false; fallada = false; cromosPartida = 0; revivido = false;
     plat.jugando(true);
     audio();
@@ -914,6 +928,7 @@
   };
 
   const terminar = () => {
+    try { window.contarJuego && window.contarJuego("fin"); } catch {}
     estado = "fin"; pulsado = false;
     plat.jugando(false);
     $("guia").hidden = true; $("aviso").hidden = true;
@@ -1003,6 +1018,7 @@
   });
   const compartir = async () => {
     if (!retos.nombre) { pedirNombre(compartir); return; }
+    try { window.contarJuego && window.contarJuego("reto"); } catch {}
     const a = amigoActivo(), marca = a ? Math.max(a.mejor ?? 0, puntos) : puntos;
     const clave = `${retos.nombre}-${marca}`;
     const texto = `${bonito(retos.nombre)} te reta en el Colibrí de Pangea24: hice ${marca} puntos. ¿Me superas? Abre el juego, toca «¿Te retaron?» y pega este mensaje. Código: ${clave}`;
@@ -1437,7 +1453,7 @@
   };
   // Un reto que llega en el enlace (#reto=ANA-23) se acepta solo.
   const delEnlace = leerCodigo(decodeURIComponent(location.hash + " " + location.search));
-  if (delEnlace) aceptarReto(delEnlace);
+  if (delEnlace) { aceptarReto(delEnlace); try { window.contarJuego && window.contarJuego("reto-llega"); } catch {} }
   pintarReto();
   if (PLATAFORMA === "crazygames" && window.CrazyGames) {
     window.CrazyGames.SDK.init().then(() => {

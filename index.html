@@ -194,5 +194,18 @@ footer a{color:var(--suave)}
   <span><a href="https://velovelo.es/contacto/">Contacto</a> · <a href="https://velovelo.es/condiciones/">Condiciones de Velo Velo</a></span>
 </footer>
 </div>
+<script>
+/* Contador sin cookies (8/12/2026): solo suma 1 a un número por día y tipo en Firestore. No guarda nada de la persona. */
+(function(){
+ var J="portada",K="AIzaSyDLykuop6KzXCyRzvllj2V8ph2sj0KwjRs",U="https://firestore.googleapis.com/v1/projects/pangea24/databases/(default)/documents:commit?key="+K;
+ function suma(t){try{var d=new Date().toISOString().slice(0,10),doc="projects/pangea24/databases/(default)/documents/juegos/"+d+"_"+J+"_"+t;
+  fetch(U,{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({writes:[{transform:{document:doc,fieldTransforms:[{fieldPath:"n",increment:{integerValue:"1"}}]}}]})}).catch(function(){})}catch(e){}}
+ window.contarJuego=suma;
+ try{if(!sessionStorage.getItem("jg-v")){sessionStorage.setItem("jg-v","1");
+  var q=new URLSearchParams(location.search),o=(q.get("o")||"").toLowerCase(),r=document.referrer||"";
+  if(["yt","tt","ig","fb","wa"].indexOf(o)<0){o=/youtube|youtu\.be/.test(r)?"yt":/tiktok/.test(r)?"tt":/instagram/.test(r)?"ig":/facebook|fb\.com/.test(r)?"fb":/whatsapp/.test(r)?"wa":r?"otro":"directo";}
+  suma("v_"+o);}}catch(e){}
+})();
+</script>
 </body>
 </html>
